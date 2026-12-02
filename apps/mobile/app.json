@@ -21,6 +21,11 @@
         "backgroundColor": "#101214"
       }
     },
+    "extra": {
+      "eas": {
+        "projectId": "dbcdaac1-6159-4d59-850a-47235b42f1fb"
+      }
+    },
     "web": {
       "bundler": "metro",
       "output": "single"
