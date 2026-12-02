@@ -1,0 +1,7 @@
+import React from 'react';
+import { useRouter } from 'expo-router';
+import { View } from 'react-native';
+import { rupees } from '@realcost/calculation-engine';
+import { Button, Card, Phone, Screen, Txt } from '@/ui';
+import { useStore } from '@/store';
+export default function Gear() { const r = useRouter(), s = useStore(); return <Screen><Txt size={32} weight="800">My Gear</Txt><Txt muted>Everything you own, in perspective.</Txt><Button label="+ Add a device" onPress={() => { s.setTarget('current'); r.push('/search'); }}/>{s.gear.length === 0 && <Card><Txt size={22} weight="700">Your collection starts here.</Txt><Txt muted>Analyze a phone and save it to My Gear to track actual expenses and purchase details.</Txt></Card>}{s.gear.map(g => <Card key={g.id}><View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}><Phone product={g.scenario.product}/><View style={{ flex: 1 }}><Txt size={18} weight="700">{g.scenario.product.name}</Txt><Txt muted>Purchased {g.purchaseDate}</Txt><Txt>{rupees(g.scenario.assumptions.purchase)}</Txt><Txt muted>Recorded expenses: {rupees(g.expenses.reduce((sum, e) => sum + e.amount, 0))}</Txt></View></View><Button label="View device" secondary onPress={() => r.push({ pathname: '/device', params: { id: g.id } })}/></Card>)}<Card><Txt accent weight="700" size={12}>ROADMAP</Txt><Txt size={20} weight="700">Upgrade Radar</Txt><Txt muted>Future resale and upgrade monitoring. Not available in this release.</Txt><Button label="See concept" secondary onPress={() => r.push('/radar')}/></Card></Screen>; }

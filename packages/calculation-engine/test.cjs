@@ -1,0 +1,12 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {forecast,compare,parseMoney,defaults,catalog}=require('./dist');
+const a=defaults(catalog[0]);
+test('approved sample',()=>{assert.equal(forecast(a).net,3600000);assert.equal(forecast(a).monthly,150000)});
+test('comparison exact net',()=>{const b={...a,purchase:6500000,resale:3000000};const r=compare(a,b);assert.equal(r.winner,'left');assert.equal(r.monthlyDifference,12500)});
+test('tie',()=>assert.equal(compare(a,a).winner,'tie'));
+test('duration mismatch',()=>assert.throws(()=>compare(a,{...a,months:12})));
+test('reject invalid inputs',()=>{for(const patch of [{months:0},{months:1.5},{purchase:-1},{resale:NaN},{financing:0.2},{maintenance:Infinity},{condition:'bad'}])assert.throws(()=>forecast({...a,...patch}))});
+test('paise conversion',()=>{assert.equal(parseMoney('0.29'),29);assert.equal(parseMoney('1234.5'),123450);for(const s of ['','-1','1e3','0.001','100000001'])assert.throws(()=>parseMoney(s))});
+test('financing only fees and interest',()=>assert.equal(forecast({...a,financing:12345}).net,3612345));
+test('negative net is explicit',()=>assert.equal(forecast({...a,purchase:0,accessories:0,resale:100,months:3}).monthly,-33));
+test('round half away from zero',()=>{assert.equal(forecast({...a,purchase:1,accessories:0,resale:0,months:2}).monthly,1);assert.equal(forecast({...a,purchase:0,accessories:0,resale:1,months:2}).monthly,-1)});
+test('demo catalog is unique and labeled',()=>{assert.equal(catalog.length,30);assert.equal(new Set(catalog.map(p=>p.id)).size,30);assert.ok(catalog.every(p=>p.source==='demo'))});

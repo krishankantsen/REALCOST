@@ -1,0 +1,2 @@
+28 TS/TSX files syntax-transpiled; 0 errors
+Not dependency-aware type checking.

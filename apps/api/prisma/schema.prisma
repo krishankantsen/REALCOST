@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model Guest {
+  id String @id @default(uuid())
+  tokenHash String @unique
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  devices OwnedDevice[]
+  reports SavedReport[]
+}
+model OwnedDevice {
+  id String @id @default(uuid())
+  guestId String
+  guest Guest @relation(fields:[guestId],references:[id],onDelete:Cascade)
+  name String
+  purchaseDate DateTime @db.Date
+  purchasePaise Int
+  warrantyEnd DateTime? @db.Date
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  expenses OwnershipExpense[]
+  @@index([guestId, createdAt])
+}
+model OwnershipExpense {
+  id String @id @default(uuid())
+  deviceId String
+  device OwnedDevice @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  label String
+  amountPaise Int
+  incurredAt DateTime @db.Date
+  @@index([deviceId, incurredAt])
+}
+model SavedReport {
+  id String @id @default(uuid())
+  guestId String
+  guest Guest @relation(fields:[guestId],references:[id],onDelete:Cascade)
+  title String
+  assumptions Json
+  method String
+  createdAt DateTime @default(now())
+  @@index([guestId, createdAt])
+}

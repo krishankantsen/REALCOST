@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "REALCOST",
+    "slug": "realcost",
+    "version": "1.0.0",
+    "scheme": "realcost",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "plugins": [
+      "expo-router"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.realcost.mobile",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.realcost.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#101214"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    }
+  }
+}

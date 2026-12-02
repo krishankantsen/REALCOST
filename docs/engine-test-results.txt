@@ -1,0 +1,82 @@
+
+> realcost@1.0.0 test
+> npm run test -w @realcost/calculation-engine
+
+
+> @realcost/calculation-engine@1.0.0 test
+> npm run build && node --test test.cjs
+
+
+> @realcost/calculation-engine@1.0.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: approved sample
+ok 1 - approved sample
+  ---
+  duration_ms: 1.029593
+  type: 'test'
+  ...
+# Subtest: comparison exact net
+ok 2 - comparison exact net
+  ---
+  duration_ms: 0.399098
+  type: 'test'
+  ...
+# Subtest: tie
+ok 3 - tie
+  ---
+  duration_ms: 0.178289
+  type: 'test'
+  ...
+# Subtest: duration mismatch
+ok 4 - duration mismatch
+  ---
+  duration_ms: 0.299422
+  type: 'test'
+  ...
+# Subtest: reject invalid inputs
+ok 5 - reject invalid inputs
+  ---
+  duration_ms: 0.438835
+  type: 'test'
+  ...
+# Subtest: paise conversion
+ok 6 - paise conversion
+  ---
+  duration_ms: 0.401355
+  type: 'test'
+  ...
+# Subtest: financing only fees and interest
+ok 7 - financing only fees and interest
+  ---
+  duration_ms: 0.116175
+  type: 'test'
+  ...
+# Subtest: negative net is explicit
+ok 8 - negative net is explicit
+  ---
+  duration_ms: 0.131444
+  type: 'test'
+  ...
+# Subtest: round half away from zero
+ok 9 - round half away from zero
+  ---
+  duration_ms: 0.545867
+  type: 'test'
+  ...
+# Subtest: demo catalog is unique and labeled
+ok 10 - demo catalog is unique and labeled
+  ---
+  duration_ms: 0.556396
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73.750409

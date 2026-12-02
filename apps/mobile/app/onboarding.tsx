@@ -1,0 +1,8 @@
+import React, { useState } from 'react';
+import { View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { catalog, rupees } from '@realcost/calculation-engine';
+import { Brand, Button, Card, Phone, Screen, Txt } from '@/ui';
+import { useStore } from '@/store';
+const slides = [['Your phone costs more than its price tag.', 'See the purchase price, resale estimate and every ownership expense together.'], ['Compare what really matters.', 'Compare phones over the same period, not just at checkout.'], ['Buy smarter. Upgrade wisely.', 'Save your estimates and track the devices you already own.']];
+export default function Onboarding() { const [step, setStep] = useState(0), r = useRouter(), finish = useStore(s => s.finish); const go = () => { finish(); r.replace('/(tabs)/discover'); }; return <Screen><Brand /><View style={{ alignSelf: 'flex-end' }}><Button label="Skip" secondary onPress={go}/></View><Card style={{ alignItems: 'center', paddingVertical: 28 }}><Phone product={catalog[step]} large/><Txt accent size={36} weight="800">{step === 0 ? '₹1,500/mo' : step === 1 ? '₹125/mo' : 'Your gear'}</Txt><Txt muted>{step === 0 ? 'Illustrative ownership cost' : step === 1 ? 'Example comparison difference' : 'Your ownership timeline'}</Txt></Card><Txt accent weight="700">0{step + 1} / 03</Txt><Txt size={36} weight="800">{slides[step][0]}</Txt><Txt muted size={17}>{slides[step][1]}</Txt><Button label={step === 2 ? 'Get started' : 'Continue →'} onPress={() => step === 2 ? go() : setStep(step + 1)}/>{step > 0 && <Button label="Previous" secondary onPress={() => setStep(step - 1)}/>}</Screen>; }
